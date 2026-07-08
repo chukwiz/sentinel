@@ -10,6 +10,7 @@ import { ERC20_ABI, LENDING_POOL_ABI, PRICE_FEED_ABI } from "@/lib/abis";
 import { MetricCard } from "@/app/components/MetricCard";
 import { HealthGauge } from "@/app/components/HealthGauge";
 import { PositionSummary } from "@/app/components/PositionSummary";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const POOL_ADDRESS = process.env.NEXT_PUBLIC_LENDING_POOL_ADDRESS as
   | Address
@@ -205,38 +206,52 @@ export default function Home() {
                       <h3 className="text-sm font-semibold text-slate-50">
                         Account Health
                       </h3>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          healthFactor >= 1.3
-                            ? "bg-emerald-500/20 text-emerald-400"
+                      {isLoading ? (
+                        <Skeleton className="h-6 w-16 rounded-full" />
+                      ) : (
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-medium ${
+                            healthFactor >= 1.3
+                              ? "bg-emerald-500/20 text-emerald-400"
+                              : healthFactor >= 1.0
+                                ? "bg-yellow-500/20 text-yellow-400"
+                                : "bg-red-500/20 text-red-400"
+                          }`}
+                        >
+                          {healthFactor >= 1.3
+                            ? "Healthy"
                             : healthFactor >= 1.0
-                              ? "bg-yellow-500/20 text-yellow-400"
-                              : "bg-red-500/20 text-red-400"
-                        }`}
-                      >
-                        {healthFactor >= 1.3
-                          ? "Healthy"
-                          : healthFactor >= 1.0
-                            ? "Warning"
-                            : "At Risk"}
-                      </span>
+                              ? "Warning"
+                              : "At Risk"}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-4 text-xs uppercase tracking-wider text-slate-400">
                       Buffer to liquidation
                     </p>
-                    <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-50">
-                      {Number.isFinite(healthFactor)
-                        ? Math.max(0, (healthFactor - 1) * 100).toFixed(0)
-                        : "100"}
-                      %
-                    </p>
+                    {isLoading ? (
+                      <Skeleton className="mt-2 h-9 w-20" />
+                    ) : (
+                      <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-50">
+                        {Number.isFinite(healthFactor)
+                          ? Math.max(0, (healthFactor - 1) * 100).toFixed(0)
+                          : "100"}
+                        %
+                      </p>
+                    )}
                   </div>
                   <HealthGauge
-                    healthFactor={Number.isFinite(healthFactor) ? healthFactor : 2}
+                    healthFactor={
+                      isLoading
+                        ? 2
+                        : Number.isFinite(healthFactor)
+                          ? healthFactor
+                          : 2
+                    }
                   />
                 </motion.div>
 
-                {healthFactor < 1.2 && healthFactor >= 1.0 && (
+                {!isLoading && healthFactor < 1.2 && healthFactor >= 1.0 && (
                   <RiskBanner
                     tone="warning"
                     title="Monitor your position"
@@ -244,7 +259,7 @@ export default function Home() {
                   />
                 )}
 
-                {healthFactor < 1.0 && (
+                {!isLoading && healthFactor < 1.0 && (
                   <RiskBanner
                     tone="danger"
                     title="Position at risk"
@@ -292,6 +307,7 @@ export default function Home() {
                 wethBalance={wethBalance}
                 usdcBalance={usdcBalance}
                 onActionSuccess={refetchAll}
+                disabled={isLoading}
               />
             </div>
           </motion.div>

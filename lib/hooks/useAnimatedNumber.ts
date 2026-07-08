@@ -15,7 +15,6 @@ export function useAnimatedNumber(target: number, duration = 0.6): number {
     });
     previous.current = target;
     return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, duration]);
 
   return value;
