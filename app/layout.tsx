@@ -1,12 +1,14 @@
 "use client";
 
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
-import { config } from "@/lib/wagmi";
-import "./globals.css";
+import { RainbowKitProvider, darkTheme } from "@rainbow-me/rainbowkit";
+import "@rainbow-me/rainbowkit/styles.css";
+import { Toaster } from "sonner";
 import { useState } from "react";
+import { wagmiConfig } from "@/lib/wagmi";
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,6 +18,13 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const rainbowKitTheme = darkTheme({
+  accentColor: "#38bdf8",
+  accentColorForeground: "#020617",
+  borderRadius: "medium",
+  overlayBlur: "small",
 });
 
 export default function RootLayout({
@@ -32,12 +41,18 @@ export default function RootLayout({
     >
       <head>
         <title>Apex Lending — Overcollateralized Protocol</title>
-        <meta name="description" content="Enterprise dashboard for an ETH-backed overcollateralized lending protocol." />
+        <meta
+          name="description"
+          content="Enterprise dashboard for an ETH-backed overcollateralized lending protocol."
+        />
       </head>
       <body className="min-h-full flex flex-col bg-slate-950 text-slate-50">
-        <WagmiProvider config={config}>
+        <WagmiProvider config={wagmiConfig}>
           <QueryClientProvider client={queryClient}>
-            {children}
+            <RainbowKitProvider theme={rainbowKitTheme}>
+              {children}
+              <Toaster theme="dark" position="bottom-right" richColors />
+            </RainbowKitProvider>
           </QueryClientProvider>
         </WagmiProvider>
       </body>
