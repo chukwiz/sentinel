@@ -1,74 +1,92 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowDown, Wallet } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import { TickerLine } from "@/app/components/landing/TickerLine";
+import { RevealText } from "@/app/components/landing/RevealText";
+
+const lineContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
+
+const lineWipe: Variants = {
+  hidden: { clipPath: "inset(0 100% 0 0)" },
+  visible: {
+    clipPath: "inset(0 0% 0 0)",
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export function Hero() {
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <motion.div
-          className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl"
-          animate={{
-            x: [0, 60, -40, 0],
-            y: [0, -50, 30, 0],
-            scale: [1, 1.15, 0.95, 1],
-          }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-1/4 top-1/3 h-96 w-96 rounded-full bg-violet-400/20 blur-3xl"
-          animate={{
-            x: [0, -70, 40, 0],
-            y: [0, 40, -30, 0],
-            scale: [1, 0.9, 1.2, 1],
-          }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 left-1/3 h-80 w-80 rounded-full bg-slate-400/10 blur-3xl"
-          animate={{
-            x: [0, 40, -60, 0],
-            y: [0, -30, 20, 0],
-          }}
-          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
+      />
+
+      <TickerLine className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-16 w-full -translate-y-1/2" />
 
       <motion.h1
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="font-display max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-slate-50 sm:text-7xl"
+        initial="hidden"
+        animate="visible"
+        variants={lineContainer}
+        className="font-display max-w-4xl leading-[1.05] tracking-tight text-slate-50"
       >
-        Overcollateralized lending,
-        <br />
-        engineered for solvency
+        <span className="block overflow-hidden">
+          <motion.span
+            variants={lineWipe}
+            className="block text-3xl font-light sm:text-4xl"
+          >
+            Overcollateralized
+          </motion.span>
+        </span>
+        <span className="block overflow-hidden">
+          <motion.span
+            variants={lineWipe}
+            className="block text-6xl font-black sm:text-8xl"
+          >
+            LENDING
+          </motion.span>
+        </span>
+        <span className="block overflow-hidden">
+          <motion.span
+            variants={lineWipe}
+            className="block text-3xl font-light sm:text-4xl"
+          >
+            engineered for solvency
+          </motion.span>
+        </span>
       </motion.h1>
 
-      <motion.p
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-        className="mt-6 max-w-xl text-lg text-slate-400"
-      >
-        Deposit ETH, borrow USDC against it, and track your position&apos;s
-        health factor in real time — liquidation-protected by design.
-      </motion.p>
+      <RevealText
+        lines={[
+          "Deposit ETH, borrow USDC against it, and track your position's",
+          "health factor in real time — liquidation-protected by design.",
+        ]}
+        className="mt-8 max-w-xl text-lg text-slate-400"
+        lineClassName="text-lg text-slate-400"
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+        transition={{ duration: 0.7, delay: 0.9, ease: "easeOut" }}
         className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
       >
         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
           <Link
             href="/app"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-8 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+            className="inline-flex items-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-8 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90"
           >
-            <Wallet className="h-4 w-4" />
             Launch App
           </Link>
         </motion.div>
