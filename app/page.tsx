@@ -1,6 +1,7 @@
 import { Nav } from "@/app/components/landing/Nav";
 import { Hero } from "@/app/components/landing/Hero";
 import { StatsBar } from "@/app/components/landing/StatsBar";
+import { HowItWorks } from "@/app/components/landing/HowItWorks";
 
 export default function LandingPage() {
   return (
@@ -8,6 +9,7 @@ export default function LandingPage() {
       <Nav />
       <Hero />
       <StatsBar />
+      <HowItWorks />
     </div>
   );
 }
