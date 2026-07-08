@@ -25,6 +25,7 @@ contract OvercollateralizedLendingPool {
     bool private _entered;
 
     error InvalidAmount();
+    error InvalidAddress();
     error HealthFactorTooLow();
     error HealthFactorAboveThreshold();
     error BorrowAmountExceedsLimit();
