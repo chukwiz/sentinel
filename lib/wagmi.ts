@@ -7,7 +7,7 @@ const walletConnectProjectId =
   process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID ?? "";
 
 export const wagmiConfig = getDefaultConfig({
-  appName: "Apex Lending",
+  appName: "Sentinel",
   projectId: walletConnectProjectId,
   chains: [sepolia],
   transports: {

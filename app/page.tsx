@@ -136,7 +136,7 @@ export default function Home() {
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-50">
-                Apex Lending
+                Sentinel
               </p>
               <p className="text-xs text-slate-400">
                 Overcollateralized Protocol

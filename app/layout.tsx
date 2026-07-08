@@ -40,7 +40,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full dark antialiased`}
     >
       <head>
-        <title>Apex Lending — Overcollateralized Protocol</title>
+        <title>Sentinel — Overcollateralized Lending Protocol</title>
         <meta
           name="description"
           content="Enterprise dashboard for an ETH-backed overcollateralized lending protocol."
