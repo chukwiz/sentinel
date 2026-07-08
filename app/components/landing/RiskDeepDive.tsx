@@ -1,39 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AlertTriangle, Clock, Scale } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { RevealText } from "@/app/components/landing/RevealText";
 
-interface RiskCard {
-  icon: LucideIcon;
+interface RiskEntry {
+  number: string;
   title: string;
-  description: string;
+  lines: string[];
 }
 
-const CARDS: RiskCard[] = [
+const ENTRIES: RiskEntry[] = [
   {
-    icon: AlertTriangle,
+    number: "01",
     title: "Health factor threshold",
-    description:
-      "Health factor is (collateral value × collateral factor) ÷ debt. It must stay at or above 1.0 — drop below that and the position becomes eligible for liquidation.",
+    lines: [
+      "Health factor is (collateral value × collateral factor) ÷ debt.",
+      "It must stay at or above 1.0 — drop below that and the",
+      "position becomes eligible for liquidation.",
+    ],
   },
   {
-    icon: Clock,
+    number: "02",
     title: "Oracle staleness check",
-    description:
-      "Every price read validates the Chainlink feed's last update against a 1-hour staleness window. Stale prices revert the transaction instead of pricing collateral incorrectly.",
+    lines: [
+      "Every price read validates the Chainlink feed's last update",
+      "against a 1-hour staleness window. Stale prices revert the",
+      "transaction instead of pricing collateral incorrectly.",
+    ],
   },
   {
-    icon: Scale,
+    number: "03",
     title: "Bounded liquidations",
-    description:
-      "A 50% close factor caps how much of a position can be liquidated in a single transaction, and a 10% liquidation bonus compensates liquidators without over-penalizing borrowers.",
+    lines: [
+      "A 50% close factor caps how much of a position can be",
+      "liquidated in a single transaction, and a 10% liquidation",
+      "bonus compensates liquidators without over-penalizing borrowers.",
+    ],
   },
 ];
 
 export function RiskDeepDive() {
   return (
-    <section id="risk" className="mx-auto max-w-6xl px-6 py-24 lg:px-8">
+    <section id="risk" className="mx-auto max-w-5xl px-6 py-24 lg:px-8">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -44,23 +52,29 @@ export function RiskDeepDive() {
         Built for solvency, not speculation
       </motion.h2>
 
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {CARDS.map((card, index) => (
+      <div className="mt-16 divide-y divide-white/10">
+        {ENTRIES.map((entry, index) => (
           <motion.div
-            key={card.title}
+            key={entry.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: index * 0.12 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl"
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className="flex flex-col gap-4 py-12 sm:flex-row sm:gap-10"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400/20 to-violet-400/20 ring-1 ring-sky-400/30">
-              <card.icon className="h-5 w-5 text-sky-400" />
+            <p className="font-display shrink-0 bg-gradient-to-b from-sky-400/30 to-sky-950/10 bg-clip-text text-7xl font-black text-transparent">
+              {entry.number}
+            </p>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-50">
+                {entry.title}
+              </h3>
+              <RevealText
+                lines={entry.lines}
+                className="mt-3 max-w-2xl text-sm text-slate-400"
+                lineClassName="text-sm text-slate-400"
+              />
             </div>
-            <h3 className="mt-4 text-sm font-semibold text-slate-50">
-              {card.title}
-            </h3>
-            <p className="mt-2 text-sm text-slate-400">{card.description}</p>
           </motion.div>
         ))}
       </div>
