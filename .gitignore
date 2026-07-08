@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# foundry (broadcast/run artifacts embed the deployment RPC URL, incl. API key)
+/broadcast/
+/cache/Deploy.s.sol/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
