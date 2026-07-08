@@ -20,16 +20,18 @@ const STATS: Stat[] = [
   },
 ];
 
-function StatTile({ stat, index }: { stat: Stat; index: number }) {
+function StatEntry({ stat, index }: { stat: Stat; index: number }) {
   const animated = useAnimatedNumber(stat.value);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-xl"
+      className={`flex flex-1 flex-col items-center px-6 py-4 text-center ${
+        index > 0 ? "sm:border-l sm:border-white/10" : ""
+      }`}
     >
       <p className="font-mono text-4xl font-semibold tabular-nums text-slate-50 sm:text-5xl">
         {stat.format(animated)}
@@ -44,9 +46,9 @@ function StatTile({ stat, index }: { stat: Stat; index: number }) {
 export function StatsBar() {
   return (
     <section id="stats" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-col divide-y divide-white/10 sm:flex-row sm:divide-y-0">
         {STATS.map((stat, index) => (
-          <StatTile key={stat.label} stat={stat} index={index} />
+          <StatEntry key={stat.label} stat={stat} index={index} />
         ))}
       </div>
       <p className="mt-6 text-center text-xs text-slate-500">
