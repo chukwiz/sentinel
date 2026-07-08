@@ -48,6 +48,47 @@ export const LENDING_POOL_ABI = [
     stateMutability: "view",
     type: "function",
   },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "deposit",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "withdraw",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "borrow",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
+    inputs: [{ internalType: "uint256", name: "amount", type: "uint256" }],
+    name: "repay",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  { type: "error", name: "InvalidAmount", inputs: [] },
+  { type: "error", name: "InvalidAddress", inputs: [] },
+  { type: "error", name: "HealthFactorTooLow", inputs: [] },
+  { type: "error", name: "HealthFactorAboveThreshold", inputs: [] },
+  { type: "error", name: "BorrowAmountExceedsLimit", inputs: [] },
+  { type: "error", name: "WithdrawalUnsafe", inputs: [] },
+  { type: "error", name: "RepayAmountTooLarge", inputs: [] },
+  { type: "error", name: "LiquidationNotAllowed", inputs: [] },
+  { type: "error", name: "LiquidationAmountTooLarge", inputs: [] },
+  { type: "error", name: "OracleStale", inputs: [] },
+  { type: "error", name: "PriceIsZero", inputs: [] },
+  { type: "error", name: "InsufficientCollateral", inputs: [] },
+  { type: "error", name: "ReentrancyGuard", inputs: [] },
 ] as const;
 
 export const ERC20_ABI = [
@@ -56,6 +97,26 @@ export const ERC20_ABI = [
     name: "balanceOf",
     outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
     stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "owner", type: "address" },
+      { internalType: "address", name: "spender", type: "address" },
+    ],
+    name: "allowance",
+    outputs: [{ internalType: "uint256", name: "", type: "uint256" }],
+    stateMutability: "view",
+    type: "function",
+  },
+  {
+    inputs: [
+      { internalType: "address", name: "spender", type: "address" },
+      { internalType: "uint256", name: "amount", type: "uint256" },
+    ],
+    name: "approve",
+    outputs: [{ internalType: "bool", name: "", type: "bool" }],
+    stateMutability: "nonpayable",
     type: "function",
   },
 ] as const;
@@ -72,5 +133,6 @@ export const PRICE_FEED_ABI = [
     ],
     stateMutability: "view",
     type: "function",
+    inputs: [],
   },
 ] as const;
