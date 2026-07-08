@@ -71,7 +71,7 @@ export function PositionSummary({
       </div>
 
       <Tabs
-        value={openAction ?? undefined}
+        value={openAction ?? ""}
         onValueChange={(value) => setOpenAction(value as ActionType)}
         className="mt-6"
       >
