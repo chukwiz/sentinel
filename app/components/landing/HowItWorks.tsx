@@ -1,44 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { RefreshCw, Shield, TrendingUp, Wallet } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { RevealText } from "@/app/components/landing/RevealText";
 
 interface Step {
-  icon: LucideIcon;
+  number: string;
   title: string;
-  description: string;
+  lines: string[];
 }
 
 const STEPS: Step[] = [
   {
-    icon: Wallet,
+    number: "01",
     title: "Deposit",
-    description: "Deposit WETH as collateral into the pool.",
+    lines: ["Deposit WETH as collateral into the pool."],
   },
   {
-    icon: TrendingUp,
+    number: "02",
     title: "Borrow",
-    description:
-      "Borrow USDC against your collateral, up to the 75% collateral factor.",
+    lines: [
+      "Borrow USDC against your collateral,",
+      "up to the 75% collateral factor.",
+    ],
   },
   {
-    icon: Shield,
+    number: "03",
     title: "Monitor",
-    description:
-      "Track your real-time health factor and liquidation buffer.",
+    lines: ["Track your real-time health factor", "and liquidation buffer."],
   },
   {
-    icon: RefreshCw,
+    number: "04",
     title: "Repay",
-    description:
-      "Repay to close your position, or risk liquidation if your health factor drops below 1.0.",
+    lines: [
+      "Repay to close your position, or risk liquidation",
+      "if your health factor drops below 1.0.",
+    ],
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-6xl px-6 py-24 lg:px-8">
+    <section
+      id="how-it-works"
+      className="relative mx-auto max-w-6xl px-6 py-24 lg:px-8"
+    >
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -49,25 +54,40 @@ export function HowItWorks() {
         How it works
       </motion.h2>
 
-      <div className="mt-14 grid gap-6 md:grid-cols-4">
-        {STEPS.map((step, index) => (
-          <motion.div
-            key={step.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: index * 0.12 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400/20 to-violet-400/20 ring-1 ring-sky-400/30">
-              <step.icon className="h-5 w-5 text-sky-400" />
-            </div>
-            <h3 className="mt-4 text-sm font-semibold text-slate-50">
-              {step.title}
-            </h3>
-            <p className="mt-2 text-sm text-slate-400">{step.description}</p>
-          </motion.div>
-        ))}
+      <div className="relative mt-16 rounded-3xl bg-violet-950/30 p-8 ring-1 ring-violet-400/10 sm:p-12">
+        <motion.div
+          aria-hidden
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
+          className="absolute left-12 right-12 top-13 hidden h-px origin-left bg-gradient-to-r from-sky-400/40 to-violet-400/40 md:block"
+        />
+
+        <div className="grid gap-10 md:grid-cols-4">
+          {STEPS.map((step, index) => (
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.3 + index * 0.15 }}
+              className="relative"
+            >
+              <p className="font-display text-6xl text-white/10">
+                {step.number}
+              </p>
+              <h3 className="mt-2 text-sm font-semibold text-slate-50">
+                {step.title}
+              </h3>
+              <RevealText
+                lines={step.lines}
+                className="mt-2 text-sm text-slate-400"
+                lineClassName="text-sm text-slate-400"
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
