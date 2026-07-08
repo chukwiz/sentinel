@@ -2,7 +2,8 @@
 pragma solidity ^0.8.20;
 
 import {Script} from "forge-std/Script.sol";
-import {OvercollateralizedLendingPool} from "../src/OvercollateralizedLendingPool.sol";
+import {console} from "forge-std/console.sol";
+import {OvercollateralizedLendingPool, IERC20} from "../src/OvercollateralizedLendingPool.sol";
 import {MockERC20} from "../test/mocks/MockERC20.sol";
 import {AggregatorV3Interface} from "../src/interfaces/AggregatorV3Interface.sol";
 
@@ -16,8 +17,8 @@ contract DeployLendingPool is Script {
         MockERC20 usdc = new MockERC20("USD Coin", "USDC", 6);
 
         OvercollateralizedLendingPool pool = new OvercollateralizedLendingPool(
-            weth,
-            usdc,
+            IERC20(address(weth)),
+            IERC20(address(usdc)),
             AggregatorV3Interface(SEPOLIA_ETH_USD_FEED)
         );
 
