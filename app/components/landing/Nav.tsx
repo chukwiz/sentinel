@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Zap } from "lucide-react";
+import { BrandMark } from "@/app/components/BrandMark";
 
 const SECTIONS = [
   { href: "#how-it-works", label: "How it works" },
@@ -15,9 +15,7 @@ export function Nav() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400/20 to-violet-400/20 ring-1 ring-sky-400/30">
-            <Zap className="h-5 w-5 text-sky-400" />
-          </div>
+          <BrandMark />
           <p className="font-display text-lg font-semibold tracking-tight text-slate-50">
             Sentinel
           </p>

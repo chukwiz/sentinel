@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { useAccount, useReadContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
-import { AlertCircle, ShieldAlert, Wallet, Zap } from "lucide-react";
+import { AlertCircle, ShieldAlert, Wallet } from "lucide-react";
 import { formatUnits, type Address } from "viem";
 import { ERC20_ABI, LENDING_POOL_ABI, PRICE_FEED_ABI } from "@/lib/abis";
+import { BrandMark } from "@/app/components/BrandMark";
 import { MetricCard } from "@/app/components/MetricCard";
 import { HealthGauge } from "@/app/components/HealthGauge";
 import { PositionSummary } from "@/app/components/PositionSummary";
@@ -131,9 +132,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400/20 to-violet-400/20 ring-1 ring-sky-400/30">
-              <Zap className="h-5 w-5 text-sky-400" />
-            </div>
+            <BrandMark />
             <div>
               <p className="text-sm font-semibold text-slate-50">
                 Sentinel
