@@ -54,16 +54,7 @@ export function HowItWorks() {
         How it works
       </motion.h2>
 
-      <div className="relative mt-16 rounded-3xl bg-violet-950/30 p-8 ring-1 ring-violet-400/10 sm:p-12">
-        <motion.div
-          aria-hidden
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute left-12 right-12 top-13 hidden h-px origin-left bg-gradient-to-r from-sky-400/40 to-violet-400/40 md:block"
-        />
-
+      <div className="relative mt-16 rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10 sm:p-12">
         <div className="grid gap-10 md:grid-cols-4">
           {STEPS.map((step, index) => (
             <motion.div

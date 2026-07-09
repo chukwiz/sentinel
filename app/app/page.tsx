@@ -146,7 +146,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pb-16 pt-8 lg:px-8">
+      <main className="mx-auto max-w-4xl px-6 pb-16 pt-8 lg:px-8">
         {!isDeployed ? (
           <NotDeployedBanner />
         ) : !isConnected ? (
