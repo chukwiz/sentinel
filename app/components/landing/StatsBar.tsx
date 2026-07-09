@@ -7,16 +7,33 @@ interface Stat {
   value: number;
   format: (value: number) => string;
   label: string;
+  description: string;
 }
 
 const STATS: Stat[] = [
-  { value: 75, format: (v) => `${v.toFixed(0)}%`, label: "Collateral Factor" },
-  { value: 10, format: (v) => `${v.toFixed(0)}%`, label: "Liquidation Bonus" },
-  { value: 50, format: (v) => `${v.toFixed(0)}%`, label: "Close Factor" },
+  {
+    value: 75,
+    format: (v) => `${v.toFixed(0)}%`,
+    label: "Collateral Factor",
+    description: "Maximum borrowing power against deposited collateral.",
+  },
+  {
+    value: 10,
+    format: (v) => `${v.toFixed(0)}%`,
+    label: "Liquidation Bonus",
+    description: "Incentive paid to liquidators for closing unsafe positions.",
+  },
+  {
+    value: 50,
+    format: (v) => `${v.toFixed(0)}%`,
+    label: "Close Factor",
+    description: "Maximum portion of a position liquidated in one transaction.",
+  },
   {
     value: 1,
     format: (v) => `${v.toFixed(0)}hr`,
     label: "Oracle Staleness Window",
+    description: "Price feed must update within this window or transactions revert.",
   },
 ];
 
@@ -39,14 +56,20 @@ function StatEntry({ stat, index }: { stat: Stat; index: number }) {
       <p className="mt-3 text-xs uppercase tracking-wider text-slate-400">
         {stat.label}
       </p>
+      <p className="mt-2 max-w-[16rem] text-xs text-slate-500">
+        {stat.description}
+      </p>
     </motion.div>
   );
 }
 
 export function StatsBar() {
   return (
-    <section id="stats" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
-      <div className="flex flex-col divide-y divide-white/10 sm:flex-row sm:divide-y-0">
+    <section id="stats" className="bg-slate-950 px-6 py-20 lg:px-8">
+      <p className="text-center text-xs font-semibold uppercase tracking-widest text-sky-400">
+        By The Numbers
+      </p>
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col divide-y divide-white/10 sm:flex-row sm:divide-y-0">
         {STATS.map((stat, index) => (
           <StatEntry key={stat.label} stat={stat} index={index} />
         ))}
