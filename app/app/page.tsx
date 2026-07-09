@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAccount, useReadContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
@@ -146,7 +147,7 @@ export default function Home() {
     <div className="min-h-screen bg-slate-950 text-slate-50">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-          <div className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-3">
             <BrandMark />
             <div>
               <p className="text-sm font-semibold text-slate-50">
@@ -156,8 +157,51 @@ export default function Home() {
                 Overcollateralized Protocol
               </p>
             </div>
-          </div>
-          <ConnectButton showBalance={false} accountStatus="address" />
+          </Link>
+          <ConnectButton.Custom>
+            {({
+              account,
+              chain,
+              openAccountModal,
+              openChainModal,
+              openConnectModal,
+              mounted: rainbowMounted,
+            }) => {
+              const connected = rainbowMounted && account && chain;
+              return (
+                <div>
+                  {!connected ? (
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={openConnectModal}
+                      className="inline-flex items-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+                    >
+                      Connect Wallet
+                    </motion.button>
+                  ) : chain.unsupported ? (
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={openChainModal}
+                      className="inline-flex items-center rounded-lg bg-red-500/20 px-5 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/30"
+                    >
+                      Wrong network
+                    </motion.button>
+                  ) : (
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={openAccountModal}
+                      className="inline-flex items-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+                    >
+                      {account.displayName}
+                    </motion.button>
+                  )}
+                </div>
+              );
+            }}
+          </ConnectButton.Custom>
         </div>
       </header>
 
@@ -372,7 +416,7 @@ function DisconnectedState() {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border border-white/10 bg-white/[0.03] p-12 text-center backdrop-blur-xl"
+      className="rounded-2xl border border-white/10 bg-white/3 p-12 text-center backdrop-blur-xl"
     >
       <div className="mx-auto flex items-center justify-center">
         <BrandMark size={48} />
@@ -391,7 +435,7 @@ function DisconnectedState() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={openConnectModal}
-              className="inline-flex items-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-6 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+              className="inline-flex items-center rounded-lg bg-linear-to-r from-sky-400 to-violet-400 px-6 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
             >
               Connect Wallet
             </motion.button>
