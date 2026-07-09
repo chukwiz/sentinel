@@ -23,7 +23,7 @@ const lineWipe: Variants = {
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-950 px-6 py-24 text-center">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
@@ -111,6 +111,47 @@ export function Hero() {
           <ArrowDown className="h-4 w-4" />
           How it works
         </a>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        className="mt-16 w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl shadow-black/40 backdrop-blur-xl"
+      >
+        <div className="flex items-center gap-2 border-b border-white/10 bg-slate-900/60 px-4 py-3">
+          <span className="h-3 w-3 rounded-full bg-red-500/60" />
+          <span className="h-3 w-3 rounded-full bg-yellow-500/60" />
+          <span className="h-3 w-3 rounded-full bg-green-500/60" />
+          <span className="ml-3 text-xs text-slate-500">sentinel.app/app</span>
+        </div>
+        <div className="grid gap-4 p-6 sm:grid-cols-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left">
+            <p className="text-xs uppercase tracking-wider text-slate-500">
+              Collateral
+            </p>
+            <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-slate-50">
+              2.500 WETH
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left">
+            <p className="text-xs uppercase tracking-wider text-slate-500">
+              Debt
+            </p>
+            <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-slate-50">
+              $3,200.00
+            </p>
+          </div>
+          <div className="flex flex-col items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4">
+            <p className="text-xs uppercase tracking-wider text-slate-500">
+              Health Factor
+            </p>
+            <p className="mt-2 font-mono text-xl font-semibold tabular-nums text-emerald-400">
+              1.85
+            </p>
+          </div>
+        </div>
       </motion.div>
     </section>
   );
