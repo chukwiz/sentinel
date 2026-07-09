@@ -41,42 +41,47 @@ const ENTRIES: RiskEntry[] = [
 
 export function RiskDeepDive() {
   return (
-    <section id="risk" className="mx-auto max-w-5xl px-6 py-24 lg:px-8">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.5 }}
-        className="font-display text-center text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl"
-      >
-        Built for solvency, not speculation
-      </motion.h2>
+    <section id="risk" className="bg-slate-900 px-6 py-24 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-sky-400">
+          Safety Mechanisms
+        </p>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5 }}
+          className="font-display mt-3 text-center text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl"
+        >
+          Built for solvency, not speculation
+        </motion.h2>
 
-      <div className="mt-16 divide-y divide-white/10">
-        {ENTRIES.map((entry, index) => (
-          <motion.div
-            key={entry.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="flex flex-col gap-4 py-12 sm:flex-row sm:gap-10"
-          >
-            <p className="font-display shrink-0 bg-gradient-to-b from-sky-400/30 to-sky-950/10 bg-clip-text text-7xl font-black text-transparent">
-              {entry.number}
-            </p>
-            <div>
-              <h3 className="text-lg font-semibold text-slate-50">
-                {entry.title}
-              </h3>
-              <RevealText
-                lines={entry.lines}
-                className="mt-3 max-w-2xl text-sm text-slate-400"
-                lineClassName="text-sm text-slate-400"
-              />
-            </div>
-          </motion.div>
-        ))}
+        <div className="mt-16 divide-y divide-white/10">
+          {ENTRIES.map((entry, index) => (
+            <motion.div
+              key={entry.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="flex flex-col gap-4 py-12 sm:flex-row sm:gap-10"
+            >
+              <p className="font-display shrink-0 bg-gradient-to-b from-sky-400/30 to-sky-950/10 bg-clip-text text-7xl font-black text-transparent">
+                {entry.number}
+              </p>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-50">
+                  {entry.title}
+                </h3>
+                <RevealText
+                  lines={entry.lines}
+                  className="mt-3 max-w-2xl text-sm text-slate-400"
+                  lineClassName="text-sm text-slate-400"
+                />
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
