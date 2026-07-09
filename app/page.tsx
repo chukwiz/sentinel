@@ -1,5 +1,6 @@
 import { Nav } from "@/app/components/landing/Nav";
 import { Hero } from "@/app/components/landing/Hero";
+import { BuiltWith } from "@/app/components/landing/BuiltWith";
 import { StatsBar } from "@/app/components/landing/StatsBar";
 import { HowItWorks } from "@/app/components/landing/HowItWorks";
 import { RiskDeepDive } from "@/app/components/landing/RiskDeepDive";
@@ -19,6 +20,7 @@ export default function LandingPage() {
       />
       <Nav />
       <Hero />
+      <BuiltWith />
       <StatsBar />
       <HowItWorks />
       <RiskDeepDive />
