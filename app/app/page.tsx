@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAccount, useReadContract } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { motion } from "framer-motion";
-import { AlertCircle, ShieldAlert, Wallet } from "lucide-react";
+import { AlertCircle, ShieldAlert } from "lucide-react";
 import { formatUnits, type Address } from "viem";
 import { ERC20_ABI, LENDING_POOL_ABI, PRICE_FEED_ABI } from "@/lib/abis";
 import { BrandMark } from "@/app/components/BrandMark";
@@ -374,7 +374,9 @@ function DisconnectedState() {
       animate={{ opacity: 1, y: 0 }}
       className="rounded-2xl border border-white/10 bg-white/[0.03] p-12 text-center backdrop-blur-xl"
     >
-      <Wallet className="mx-auto h-12 w-12 text-slate-600" />
+      <div className="mx-auto flex items-center justify-center">
+        <BrandMark size={48} />
+      </div>
       <h2 className="mt-6 text-2xl font-semibold text-slate-50">
         Connect Your Wallet
       </h2>
@@ -389,9 +391,8 @@ function DisconnectedState() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={openConnectModal}
-              className="inline-flex items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-6 py-2 text-sm font-medium text-sky-400 transition hover:bg-sky-500/20"
+              className="inline-flex items-center rounded-lg bg-gradient-to-r from-sky-400 to-violet-400 px-6 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
             >
-              <Wallet className="h-4 w-4" />
               Connect Wallet
             </motion.button>
           )}
