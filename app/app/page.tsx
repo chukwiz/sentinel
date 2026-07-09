@@ -8,9 +8,7 @@ import { AlertCircle, ShieldAlert, Wallet } from "lucide-react";
 import { formatUnits, type Address } from "viem";
 import { ERC20_ABI, LENDING_POOL_ABI, PRICE_FEED_ABI } from "@/lib/abis";
 import { BrandMark } from "@/app/components/BrandMark";
-import { MetricCard } from "@/app/components/MetricCard";
 import { HealthGauge } from "@/app/components/HealthGauge";
-import { PositionSummary } from "@/app/components/PositionSummary";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ActionDialog, type ActionType } from "@/app/components/ActionDialog";
 import { useAnimatedNumber } from "@/lib/hooks/useAnimatedNumber";
@@ -175,157 +173,193 @@ export default function Home() {
             transition={{ duration: 0.3 }}
             className="space-y-6"
           >
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <MetricCard
-                label="Collateral"
-                value={collateral}
-                format={(v) => `${v.toFixed(3)} WETH`}
-                subtext={`$${collateralUSD.toFixed(2)} USD`}
-                loading={isLoading}
-              />
-              <MetricCard
-                label="Debt"
-                value={debt}
-                format={(v) => `$${v.toFixed(2)}`}
-                subtext="USDC"
-                loading={isLoading}
-              />
-              <MetricCard
-                label="Health Factor"
-                value={Number.isFinite(healthFactor) ? healthFactor : 0}
-                format={() =>
-                  Number.isFinite(healthFactor) ? healthFactor.toFixed(2) : "∞"
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="flex flex-col items-center gap-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="text-center sm:text-left">
+                <div className="flex items-center justify-center gap-3 sm:justify-start">
+                  <p className="text-xs uppercase tracking-wider text-slate-400">
+                    Collateral Value
+                  </p>
+                  {isLoading ? (
+                    <Skeleton className="h-5 w-16 rounded-full" />
+                  ) : (
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        healthFactor >= 1.3
+                          ? "bg-emerald-500/20 text-emerald-400"
+                          : healthFactor >= 1.0
+                            ? "bg-yellow-500/20 text-yellow-400"
+                            : "bg-red-500/20 text-red-400"
+                      }`}
+                    >
+                      {healthFactor >= 1.3
+                        ? "Healthy"
+                        : healthFactor >= 1.0
+                          ? "Warning"
+                          : "At Risk"}
+                    </span>
+                  )}
+                </div>
+                {isLoading ? (
+                  <Skeleton className="mt-2 h-14 w-48" />
+                ) : (
+                  <p className="font-display mt-2 text-5xl font-semibold tabular-nums text-slate-50 sm:text-6xl">
+                    ${collateralUSD.toFixed(2)}
+                  </p>
+                )}
+                <p className="mt-3 text-sm text-slate-400">
+                  Buffer to liquidation:{" "}
+                  <span className="font-semibold tabular-nums text-slate-200">
+                    {Number.isFinite(healthFactor)
+                      ? Math.max(0, (healthFactor - 1) * 100).toFixed(0)
+                      : "100"}
+                    %
+                  </span>
+                </p>
+              </div>
+              <HealthGauge
+                healthFactor={
+                  isLoading
+                    ? 2
+                    : Number.isFinite(healthFactor)
+                      ? healthFactor
+                      : 2
                 }
-                subtext="Min safe: 1.00"
-                highlight={healthFactor > 1.3}
+              />
+            </motion.div>
+
+            <div className="flex flex-col divide-y divide-white/10 sm:flex-row sm:divide-y-0">
+              <TickerStat
+                label="Collateral"
+                value={`${animatedCollateral.toFixed(3)} WETH`}
+                sub={`$${collateralUSD.toFixed(2)} USD`}
                 loading={isLoading}
               />
-              <MetricCard
+              <TickerStat
+                label="Debt"
+                value={`$${animatedDebt.toFixed(2)}`}
+                sub="USDC"
+                loading={isLoading}
+                divider
+              />
+              <TickerStat
+                label="Health Factor"
+                value={
+                  Number.isFinite(healthFactor)
+                    ? animatedHealthFactor.toFixed(2)
+                    : "∞"
+                }
+                sub="Min safe: 1.00"
+                loading={isLoading}
+                highlight={healthFactor > 1.3}
+                divider
+              />
+              <TickerStat
                 label="ETH Price"
-                value={price}
-                format={(v) => `$${v.toFixed(0)}`}
-                subtext="from Chainlink"
+                value={`$${animatedPrice.toFixed(0)}`}
+                sub="from Chainlink"
                 loading={priceRead.isLoading}
+                divider
               />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="space-y-6 lg:col-span-2">
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                  className="flex flex-col items-center gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:flex-row sm:items-start sm:justify-between"
-                >
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-semibold text-slate-50">
-                        Account Health
-                      </h3>
-                      {isLoading ? (
-                        <Skeleton className="h-6 w-16 rounded-full" />
-                      ) : (
-                        <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
-                            healthFactor >= 1.3
-                              ? "bg-emerald-500/20 text-emerald-400"
-                              : healthFactor >= 1.0
-                                ? "bg-yellow-500/20 text-yellow-400"
-                                : "bg-red-500/20 text-red-400"
-                          }`}
-                        >
-                          {healthFactor >= 1.3
-                            ? "Healthy"
-                            : healthFactor >= 1.0
-                              ? "Warning"
-                              : "At Risk"}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-4 text-xs uppercase tracking-wider text-slate-400">
-                      Buffer to liquidation
+            <div className="space-y-6">
+              {!isLoading && healthFactor < 1.2 && healthFactor >= 1.0 && (
+                <RiskBanner
+                  tone="warning"
+                  title="Monitor your position"
+                  message="Your health factor is approaching the liquidation threshold. Consider reducing debt or adding collateral."
+                />
+              )}
+
+              {!isLoading && healthFactor < 1.0 && (
+                <RiskBanner
+                  tone="danger"
+                  title="Position at risk"
+                  message="Your position is at liquidation threshold. Add collateral immediately."
+                />
+              )}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              className="grid gap-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl sm:grid-cols-2"
+            >
+              <div>
+                <h3 className="text-sm font-semibold text-slate-50">
+                  Position Details
+                </h3>
+                <div className="mt-6 space-y-4">
+                  <SummaryRow
+                    label="Collateral"
+                    value={`${collateral.toFixed(3)} WETH`}
+                    tone="emerald"
+                  />
+                  <SummaryRow
+                    label="Debt"
+                    value={`$${debt.toFixed(2)}`}
+                    tone="red"
+                  />
+                  <SummaryRow
+                    label="Utilization"
+                    value={`${utilizationRatio}%`}
+                    tone="sky"
+                  />
+                  <div className="flex items-center justify-between pt-2">
+                    <p className="text-slate-400">Available to Borrow</p>
+                    <p className="font-semibold tabular-nums text-slate-300">
+                      ${availableToBorrow.toFixed(2)}
                     </p>
-                    {isLoading ? (
-                      <Skeleton className="mt-2 h-9 w-20" />
-                    ) : (
-                      <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-50">
-                        {Number.isFinite(healthFactor)
-                          ? Math.max(0, (healthFactor - 1) * 100).toFixed(0)
-                          : "100"}
-                        %
-                      </p>
-                    )}
                   </div>
-                  <HealthGauge
-                    healthFactor={
-                      isLoading
-                        ? 2
-                        : Number.isFinite(healthFactor)
-                          ? healthFactor
-                          : 2
-                    }
-                  />
-                </motion.div>
-
-                {!isLoading && healthFactor < 1.2 && healthFactor >= 1.0 && (
-                  <RiskBanner
-                    tone="warning"
-                    title="Monitor your position"
-                    message="Your health factor is approaching the liquidation threshold. Consider reducing debt or adding collateral."
-                  />
-                )}
-
-                {!isLoading && healthFactor < 1.0 && (
-                  <RiskBanner
-                    tone="danger"
-                    title="Position at risk"
-                    message="Your position is at liquidation threshold. Add collateral immediately."
-                  />
-                )}
-
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl"
-                >
-                  <h3 className="text-sm font-semibold text-slate-50">
-                    Protocol Parameters
-                  </h3>
-                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                    <ParamCard
-                      label="Collateral Factor"
-                      value="75%"
-                      tone="text-sky-400"
-                    />
-                    <ParamCard
-                      label="Liquidation Bonus"
-                      value="10%"
-                      tone="text-emerald-400"
-                    />
-                    <ParamCard
-                      label="Close Factor"
-                      value="50%"
-                      tone="text-amber-400"
-                    />
-                  </div>
-                </motion.div>
+                </div>
               </div>
 
-              <PositionSummary
-                collateral={collateral}
-                debt={debt}
-                utilizationRatio={utilizationRatio}
-                availableToBorrow={availableToBorrow}
+              <div>
+                <h3 className="text-sm font-semibold text-slate-50">
+                  Actions
+                </h3>
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  <ActionButton
+                    label="Deposit"
+                    onClick={() => setOpenAction("deposit")}
+                    disabled={isLoading}
+                  />
+                  <ActionButton
+                    label="Withdraw"
+                    onClick={() => setOpenAction("withdraw")}
+                    disabled={isLoading}
+                  />
+                  <ActionButton
+                    label="Borrow"
+                    onClick={() => setOpenAction("borrow")}
+                    disabled={isLoading}
+                  />
+                  <ActionButton
+                    label="Repay"
+                    onClick={() => setOpenAction("repay")}
+                    disabled={isLoading}
+                  />
+                </div>
+              </div>
+
+              <ActionDialog
+                action={openAction}
+                onOpenChange={(isOpen) =>
+                  setOpenAction(isOpen ? openAction : null)
+                }
                 poolAddress={POOL_ADDRESS as Address}
                 wethAddress={WETH_ADDRESS as Address}
                 usdcAddress={USDC_ADDRESS as Address}
-                wethBalance={wethBalance}
-                usdcBalance={usdcBalance}
-                onActionSuccess={refetchAll}
-                disabled={isLoading}
+                maxAmount={openAction ? maxAmountByAction[openAction] : 0}
+                onSuccess={refetchAll}
               />
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </main>
@@ -432,23 +466,6 @@ function RiskBanner({
         </p>
       </div>
     </motion.div>
-  );
-}
-
-function ParamCard({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone: string;
-}) {
-  return (
-    <div className="rounded-lg bg-slate-800/50 p-4">
-      <p className="text-xs text-slate-400 uppercase tracking-wider">{label}</p>
-      <p className={`mt-2 text-2xl font-semibold ${tone}`}>{value}</p>
-    </div>
   );
 }
 
