@@ -12,6 +12,8 @@ import { MetricCard } from "@/app/components/MetricCard";
 import { HealthGauge } from "@/app/components/HealthGauge";
 import { PositionSummary } from "@/app/components/PositionSummary";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionDialog, type ActionType } from "@/app/components/ActionDialog";
+import { useAnimatedNumber } from "@/lib/hooks/useAnimatedNumber";
 
 const POOL_ADDRESS = process.env.NEXT_PUBLIC_LENDING_POOL_ADDRESS as
   | Address
@@ -33,6 +35,7 @@ const isDeployed = Boolean(
 export default function Home() {
   const { address, isConnected } = useAccount();
   const [mounted, setMounted] = useState(false);
+  const [openAction, setOpenAction] = useState<ActionType | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -116,6 +119,20 @@ export default function Home() {
   const utilizationRatio =
     collateral > 0 ? Math.round((debt / (collateral * price * 0.75)) * 100) : 0;
   const availableToBorrow = collateral * price * 0.75 - debt;
+
+  const animatedCollateral = useAnimatedNumber(collateral);
+  const animatedDebt = useAnimatedNumber(debt);
+  const animatedHealthFactor = useAnimatedNumber(
+    Number.isFinite(healthFactor) ? healthFactor : 0,
+  );
+  const animatedPrice = useAnimatedNumber(price);
+
+  const maxAmountByAction: Record<ActionType, number> = {
+    deposit: wethBalance,
+    withdraw: collateral,
+    borrow: Math.max(0, availableToBorrow),
+    repay: Math.min(usdcBalance, debt),
+  };
 
   function refetchAll() {
     collateralRead.refetch();
@@ -432,5 +449,90 @@ function ParamCard({
       <p className="text-xs text-slate-400 uppercase tracking-wider">{label}</p>
       <p className={`mt-2 text-2xl font-semibold ${tone}`}>{value}</p>
     </div>
+  );
+}
+
+function TickerStat({
+  label,
+  value,
+  sub,
+  loading,
+  highlight,
+  divider,
+}: {
+  label: string;
+  value: string;
+  sub: string;
+  loading?: boolean;
+  highlight?: boolean;
+  divider?: boolean;
+}) {
+  return (
+    <div
+      className={`flex flex-1 flex-col items-center px-6 py-4 text-center ${
+        divider ? "sm:border-l sm:border-white/10" : ""
+      }`}
+    >
+      {loading ? (
+        <Skeleton className="h-8 w-24" />
+      ) : (
+        <p
+          className={`font-mono text-2xl font-semibold tabular-nums sm:text-3xl ${
+            highlight ? "text-emerald-400" : "text-slate-50"
+          }`}
+        >
+          {value}
+        </p>
+      )}
+      <p className="mt-2 text-xs uppercase tracking-wider text-slate-400">
+        {label}
+      </p>
+      <p className="mt-1 text-xs text-slate-500">{sub}</p>
+    </div>
+  );
+}
+
+function SummaryRow({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone: "emerald" | "red" | "sky";
+}) {
+  const toneClass = {
+    emerald: "text-emerald-400",
+    red: "text-red-400",
+    sky: "text-sky-400",
+  }[tone];
+
+  return (
+    <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <p className="text-slate-400">{label}</p>
+      <p className={`font-semibold tabular-nums ${toneClass}`}>{value}</p>
+    </div>
+  );
+}
+
+function ActionButton({
+  label,
+  onClick,
+  disabled,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <motion.button
+      whileHover={{ scale: disabled ? 1 : 1.02 }}
+      whileTap={{ scale: disabled ? 1 : 0.98 }}
+      onClick={onClick}
+      disabled={disabled}
+      className="rounded-xl border border-white/10 bg-slate-900/60 px-4 py-4 text-sm font-semibold text-slate-50 transition hover:border-sky-400/30 hover:bg-sky-400/10 disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      {label}
+    </motion.button>
   );
 }
